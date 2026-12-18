@@ -3,6 +3,7 @@ package pe.intevex.library.application;
 import org.springframework.stereotype.Service;
 import pe.intevex.library.application.port.BookRepository;
 import pe.intevex.library.domain.Book;
+import pe.intevex.library.domain.exception.BookHasActiveLoansException;
 import pe.intevex.library.domain.exception.BookNotFoundException;
 import pe.intevex.library.domain.exception.DuplicateIsbnException;
 
@@ -43,7 +44,10 @@ public class BookService {
     }
 
     public void delete(String isbn) {
-        getByIsbn(isbn);
+        Book book = getByIsbn(isbn);
+        if (book.getBorrowedCopies() > 0) {
+            throw new BookHasActiveLoansException(isbn, book.getBorrowedCopies());
+        }
         bookRepository.deleteByIsbn(isbn);
     }
 }

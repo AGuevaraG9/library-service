@@ -16,7 +16,7 @@ public class InMemoryBookRepository implements BookRepository {
 
     public InMemoryBookRepository() {
         save(new Book("978-0134685991", "Effective Java", "Joshua Bloch", 3));
-        save(new Book("978-0132359884", "Clean Code", "Robert C. Martin", 2));
+        save(new Book("978-0132350884", "Clean Code", "Robert C. Martin", 2));
         save(new Book("978-1617294945", "Spring in Action", "Craig Walls", 1));
         save(new Book("978-0596009205", "Head First Java", "Kathy Sierra", 4));
     }
