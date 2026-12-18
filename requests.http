@@ -1,0 +1,2 @@
+### Estado del servicio
+GET http://localhost:8090/actuator/health
